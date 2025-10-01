@@ -13,91 +13,27 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.navigationcompose.ui.pantallas.PantallaCanal
+import com.example.navigationcompose.ui.pantallas.PantallaConfiguracion
+import com.example.navigationcompose.ui.pantallas.PantallaInicio
+import com.example.navigationcompose.ui.pantallas.PantallaVideo
 
 @Composable
 fun NavegacionInicio(modificador: Modifier = Modifier){
     val controlador_de_navegacion = rememberNavController()
 
-    NavHost(navController = controlador_de_navegacion, startDestination = "Inicio"){
-        composable("Inicio"){
-            Column(modifier = modificador
-                .fillMaxSize()
-                .background(Color.Red)){
-
-                Text("En pantalla de inicio"
-                )
-                Text("Ir a video", modifier = Modifier
-                    .padding(15.dp)
-                    .clickable { controlador_de_navegacion.navigate("Video")})
-
-                Text("Ir a configuracion", modifier = Modifier
-                    .padding(15.dp)
-                    .clickable { controlador_de_navegacion.navigate("Configuracion")})
-                Text("Ir a canal", modifier = Modifier
-                    .padding(15.dp)
-                    .clickable { controlador_de_navegacion.navigate("Canal")})
-            }
+    NavHost(navController = controlador_de_navegacion, startDestination = Inicio){
+        composable<Inicio>{
+            PantallaInicio(modificador, controlador_de_navegacion)
         }
-
-        composable("Videos"){
-            Column(modifier = modificador
-                .fillMaxSize()
-                .background(Color.Yellow)){
-
-                Text("En pantalla de videos"
-                )
-                Text("Ir a inicio", modifier = Modifier
-                    .padding(15.dp)
-                    .clickable { controlador_de_navegacion.popBackStack()})
-
-                Text("Ir a configuracion", modifier = Modifier
-                    .padding(15.dp)
-                    .clickable { controlador_de_navegacion.navigate("Configuracion")})
-                Text("Ir a canal", modifier = Modifier
-                    .padding(15.dp)
-                    .clickable { controlador_de_navegacion.navigate("Canal")})
-            }
-
+        composable<Video>{
+            PantallaVideo(modificador, controlador_de_navegacion)
         }
-
-        composable("Configuracion"){
-            Column(modifier = modificador
-                .fillMaxSize()
-                .background(Color.Cyan)){
-
-                Text("En pantalla de configuracion"
-                )
-                Text("Ir a inicio", modifier = Modifier
-                    .padding(15.dp)
-                    .clickable { controlador_de_navegacion.popBackStack()})
-                Text("Ir a video", modifier = Modifier
-                    .padding(15.dp)
-                    .clickable { controlador_de_navegacion.navigate("Video")})
-                Text("Ir a canal", modifier = Modifier
-                    .padding(15.dp)
-                    .clickable { controlador_de_navegacion.navigate("Canal")})
-            }
+        composable<Configuracion>{
+            PantallaConfiguracion(modificador, controlador_de_navegacion)
         }
-
-        composable("Canal"){
-            Column(modifier = modificador
-                .fillMaxSize()
-                .background(Color.Green)){
-
-                Text("En pantalla de canal"
-                )
-                Text("Ir a inicio", modifier = Modifier
-                    .padding(15.dp)
-                    .clickable { controlador_de_navegacion.popBackStack()})
-                Text("Ir a video", modifier = Modifier
-                    .padding(15.dp)
-                    .clickable { controlador_de_navegacion.navigate("Video")})
-
-                Text("Ir a configuracion", modifier = Modifier
-                    .padding(15.dp)
-                    .clickable { controlador_de_navegacion.navigate("Configuracion")})
-
-            }
+        composable<Canal>{
+            PantallaCanal(modificador, controlador_de_navegacion)
         }
     }
 }
