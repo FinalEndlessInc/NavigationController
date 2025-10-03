@@ -19,7 +19,7 @@ import com.example.navigationcompose.ui.controladores.navegacion.Video
 fun PantallaInicio(modificador: Modifier = Modifier, controlador_de_navegacion:NavHostController){
     Column(modifier = modificador
         .fillMaxSize()
-        .background(Color.Red)){
+        .background(Color.Gray)){
 
         Text("En pantalla de inicio"
         )
